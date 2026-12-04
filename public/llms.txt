@@ -1,14 +1,12 @@
 # Waide Mobility
 
-> Waide Mobility is a Lagos, Nigeria company that supplies medical consumables,
-> mobility equipment and orthopaedic supports to institutional buyers, and
-> separately delivers indoor mapping and accessible wayfinding for buildings.
-> Supplies are quoted against a buyer's written specification rather than sold
-> from a published catalogue. It works across seven business areas: medical
-> supplies and healthcare equipment, mobility equipment and aids, orthopaedic
-> equipment, geospatial technology and indoor mapping, tourism, hospitality,
-> and construction and infrastructure. Founded and led by ThankGod Jacob
-> Chibueze.
+> Waide Mobility is a Lagos, Nigeria company that maps the inside of buildings:
+> indoor maps, walking routes, accessible wayfinding and the data behind them.
+> It works on malls, hospitals, airports, campuses and public buildings, turning
+> floor plans and site surveys into searchable maps and directions people can
+> follow. A separate supplies division quotes medical, mobility and orthopaedic
+> products against a buyer's written specification. Founded and led by ThankGod
+> Jacob Chibueze.
 
 Everything below is stated by the company about itself. Figures are scope
 figures for the work described, not sales, revenue, adoption or satisfaction
@@ -66,6 +64,12 @@ No minimum order value; manufacturer pack sizes apply.
 Indoor and outdoor building maps, floor-plan digitisation, searchable place
 lists, pedestrian and vehicle route networks, step-free accessible routes, web
 and mobile map interfaces, building records, and mapping advice and training.
+
+Specialist services: interactive indoor mapping (searchable multi-level maps
+with unit lookup and turn-by-turn routes in the browser), indoor proximity
+services (location-aware content at a counter, gate or department, with no
+personal data collected), and venue discoverability (structured location data
+and corrected listings so a venue is found before arrival).
 
 Methods: source audit and georeferencing, documented JOSM digitisation, indoor
 feature schemas with stable identifiers, separate pedestrian, vehicle and
@@ -134,6 +138,9 @@ in a tender.
 - https://waidemobility.com/shop.html - supply categories and quote requests
 - https://waidemobility.com/supplies.html - supplies, categories, process
 - https://waidemobility.com/services.html - indoor mapping services
+- https://waidemobility.com/interactive-indoor-mapping.html - interactive indoor mapping
+- https://waidemobility.com/indoor-proximity-advertising.html - indoor proximity services
+- https://waidemobility.com/geoconquesting.html - venue discoverability
 - https://waidemobility.com/projects.html - project register
 - https://waidemobility.com/procurement.html - procurement and supplier documents
 - https://waidemobility.com/capability-statement.html - printable company profile
