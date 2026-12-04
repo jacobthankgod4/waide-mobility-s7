@@ -39,9 +39,17 @@ Not committed:
 `data/samples/` stays because `tests/extraction.test.mjs` reads those tenders.
 
 `data/runtime/` is committed deliberately: it is the seed the deployment copies
-into writable storage on first use. Because it holds real supplier, buyer and
-pricing records, **the repository must remain private**. If the repository is
-ever made public, remove `data/runtime/` and seed with `npm run seed` instead.
+into writable storage on first use. Its commercial layer — suppliers of record,
+prices, contracts, margins, approvals and correspondence — is generated
+(`meta.dataset` is `synthetic-demonstration`), while its reference layer is
+real but public: GLEIF legal-entity records, World Bank procurement notices,
+OFAC/UN sanctions lists and published FX rates. It contains no bank details and
+no real e-mail addresses (they use `.example` domains).
+
+The repository is therefore public, and the console is protected by the Basic
+auth gate rather than by repository visibility. If genuine confidential
+commercial data is ever loaded into `data/runtime/`, remove that file from the
+repository and serve it from private storage instead.
 
 ## Runtime store
 
