@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 
 /* Partnership enquiry relay.
-   Not shipped with the website (stage.mjs excludes supabase/). If it is ever
+   Not part of the Next.js app (it is excluded from tsconfig). If it is ever
    deployed, it must not behave as an open relay: the caller must be same
    origin, and every value is escaped before it reaches the email body. */
 

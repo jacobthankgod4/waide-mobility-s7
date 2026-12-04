@@ -1,8 +1,8 @@
 # Waide Mobility
 
-Static marketing site for **Waide Mobility**, a geospatial and digital systems consultancy based in Lagos, Nigeria. The site positions Waide as a specialist in geospatial engineering, digital twins, GIS platforms, accessible wayfinding and technical advisory for the built environment.
+Marketing site and procurement console for **Waide Mobility**, a geospatial and digital systems consultancy based in Lagos, Nigeria. The site positions Waide as a specialist in geospatial engineering, digital twins, GIS platforms, accessible wayfinding and technical advisory for the built environment.
 
-There is no build step, no framework and no client-side routing. It is plain HTML, CSS and a small amount of JavaScript, served from a static host.
+The marketing pages are hand-written HTML, CSS and a small amount of JavaScript. They are served by a Next.js app, which also hosts the **Waide Procurement OS** console at `/automation` and the site's `/api/*` endpoints. The console is protected by HTTP Basic authentication.
 
 ---
 
@@ -64,38 +64,63 @@ Retired pages from earlier versions of the site are replaced by lightweight `met
 └── CONTENT-VERIFICATION.md           # what is evidenced, what is omitted
 ```
 
-The consultancy pages load only `consultancy.css`, `consultancy.js` and `public/novare/novare-gallery-data.js`. The former legacy stylesheets and scripts, and the redirect stubs for retired pages, were removed on 23 November 2026; nothing references them.
+The repository is a single Next.js application:
+
+```
+.
+├── app/                    # console routes under app/automation/
+├── components/             # console UI
+├── lib/                    # domain engines and data store
+├── pages/api/              # site endpoints (enquiry, AgentMail)
+├── middleware.ts           # Basic-auth gate for /automation and console APIs
+├── public/                 # marketing site (HTML, CSS, JS, images)
+├── data/runtime/           # committed store seed for the console
+├── docs/                   # architecture and publishing notes
+├── next.config.mjs         # `/` → `/index.html`, `/automation.html` → `/automation`
+└── vercel.json
+```
+
+The marketing pages live in `public/` and load only `consultancy.css`, `consultancy.js` and `public/novare/novare-gallery-data.js`. The former legacy stylesheets and scripts, and the redirect stubs for retired pages, were removed on 23 November 2026; nothing references them.
+
+`public/index.html` is served at `/` by a rewrite in `next.config.mjs`. The old `automation.html` is retired; a redirect sends it to the console at `/automation`.
 
 ---
 
 ## Local development
 
-Any static file server works. From the repository root:
+Install dependencies and run the Next.js app from the repository root:
 
 ```bash
-# Python
-python -m http.server 8000
-
-# Node
-npx serve .
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8000/`.
+Then open `http://localhost:3000/`. The marketing site is served from `public/`, and the console is at `http://localhost:3000/automation` (you will be asked for the console login).
 
-Open `index.html` directly from disk also works, but a server is recommended so relative paths, the manifest and canonical URLs behave as they would in production.
+The production console uses a writable temp directory (`WPOS_DATA_DIR`, or `/tmp/wpos-data` on Vercel) seeded from `data/runtime/`. Locally you can point `WPOS_DATA_DIR` at any writable folder; otherwise the committed `data/runtime/` is used directly.
 
 ---
 
 ## Deployment
 
-The site is static and host-agnostic.
+The repository deploys to **Vercel** as a Next.js app.
 
-1. Publish the repository root, not a `dist/` folder.
-2. Set the host's 404 handler to serve `404.html`.
-3. Ensure `.html` extensions resolve (default behaviour on Netlify, Vercel, GitHub Pages and most object-storage hosts).
-4. Serve over HTTPS.
+1. Connect the GitHub repository to the Vercel project for `waidemobility.com`.
+2. Vercel runs `next build` and serves the app. No `dist/` step is needed.
+3. `next.config.mjs` rewrites `/` to `public/index.html` and redirects `/automation.html` to `/automation`.
+4. `middleware.ts` requires Basic authentication for `/automation`, `/automation/:path*`, `/api/agentmail/status` and `/api/agentmail/sync`.
 
-`vercel.json` in the repository root is retained from an earlier deployment and can be used or replaced.
+### Console login
+
+The console is gated by HTTP Basic authentication. The default username is `waide`; the default password is stored only as a salted SHA-256 digest in `middleware.ts`. Set `CONSOLE_USER` and `CONSOLE_PASSWORD` in the Vercel project environment to override both at runtime without changing code.
+
+### Runtime data
+
+Serverless instances have a read-only deployment filesystem. On Vercel the store is copied from the committed `data/runtime/` snapshot into `/tmp/wpos-data` on first use, so console actions work within an instance. Writes are per-instance and ephemeral; they are not persisted across deployments or shared between instances. Use the `WPOS_DATA_DIR` environment variable to point at persistent storage if that is required.
+
+### Secrets
+
+Never commit `.env.local` or real credentials. The site's AgentMail and enquiry endpoints read their keys from the deployment environment (see `.env.example`). Only the salted password digest, not the password, is stored in the repository.
 
 ### Canonical domain
 
