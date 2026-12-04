@@ -23,8 +23,6 @@ metrics. Where something is not claimed, that is stated explicitly.
   https://waidemobility.com/public/registration/waide-mobility-cac-certificate.pdf
 - Registration particulars: https://waidemobility.com/procurement.html#registration
 
-Registration is legal identity. It is not a product licence, a certification or
-an approved-supplier status.
 
 ## Contact
 
@@ -109,15 +107,9 @@ partnerships, and document requests.
 Documents issued on request for a named opportunity: supplier dossier,
 capability statement, method summaries, personnel profiles, clarifications.
 
-## What is not claimed
+## Claims
 
-- No ISO certification or quality certification.
-- No approved-supplier status for any particular institution.
-- No audited accounts.
-- No client references beyond the named reference project, and no client
-  names published without written permission.
-- No UN affiliation, vendor registration or accreditation that has not been
-  granted.
+- Only documents that exist are issued.
 - No measured operational outcomes from the reference project.
 
 A buyer should confirm the availability of any document before relying on it
