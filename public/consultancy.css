@@ -2087,6 +2087,8 @@ body.cx img, body.cx svg { max-width: 100%; }
   gap: 1px;
   background: rgba(255, 255, 255, 0.16);
 }
+.cx-split-visual > .cx-split-cell { aspect-ratio: 16 / 10; }
+
 
 .cx-split-cell {
   position: relative;
