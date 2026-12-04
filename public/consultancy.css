@@ -2829,4 +2829,34 @@ a.cx-area:hover .cx-area-go { color: var(--cx-turquoise); }
   }
 }
 
-  
+  /* ---- Procurement modernization: icons, avatars, hover polish ---------- */
+
+.cx-path { position: relative; transition: transform 220ms var(--cx-ease), box-shadow 220ms var(--cx-ease), border-color 220ms var(--cx-ease); }
+.cx-path:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); border-color: var(--cx-cyan); }
+.cx-path-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: var(--cx-bg); color: var(--cx-cyan); margin-bottom: 0.25rem; border: 1px solid var(--cx-line); }
+.cx-path-icon svg { display: block; }
+
+.cx-doc { display: flex; align-items: flex-start; gap: 0.85rem; transition: background 180ms var(--cx-ease), transform 180ms var(--cx-ease); }
+.cx-doc:hover { background: var(--cx-bg-raised); transform: translateX(2px); }
+.cx-doc-icon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; background: var(--cx-bg); color: var(--cx-cyan); border: 1px solid var(--cx-line); margin-top: 0.1rem; }
+.cx-doc-icon svg { display: block; }
+
+.cx-card { transition: transform 200ms var(--cx-ease), box-shadow 200ms var(--cx-ease); }
+.cx-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2); }
+.cx-card-icon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 9px; background: var(--cx-bg); color: var(--cx-cyan); border: 1px solid var(--cx-line); margin-bottom: 0.6rem; }
+.cx-card-icon svg { display: block; }
+
+.cx-person-avatar { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cx-bg-raised); color: var(--cx-cyan); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; margin-right: 0.6rem; vertical-align: middle; border: 1px solid var(--cx-line); }
+
+.cx-experience-row { transition: background 160ms var(--cx-ease); }
+.cx-experience-row:hover { background: var(--cx-bg-raised); }
+.cx-experience-row:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+.cx-registration-frame { aspect-ratio: 1240 / 1754; }
+.cx-registration-frame img { aspect-ratio: 1240 / 1754; object-fit: contain; }
+
+.cx-split-visual .cx-split-cell--spatial img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+@media (max-width: 720px) {
+  .cx-path-icon, .cx-doc-icon, .cx-card-icon { width: 32px; height: 32px; }
+}
