@@ -17,7 +17,7 @@ import type { NextRequest } from "next/server";
 const DEFAULT_USER = "waide";
 const SALT = "wpos-2026-11";
 const PASSWORD_DIGEST =
-  "faf337020d3d743d76e8cf8f4066aa4571f205b62916669f183d31a4e7963f19";
+  "ec621a77b02fd93c9c4d5f7cee37ffdb99751e0c4db95750a164e8ca69b50e82";
 
 async function digest(value: string): Promise<string> {
   const bytes = new TextEncoder().encode(value);
