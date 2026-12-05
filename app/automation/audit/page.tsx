@@ -9,9 +9,9 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   const { subject } = await searchParams;
   const chain = store.ledger ?? [];
   const integrity = verifyChain(chain);
-  const activeSubject = subject ?? "OPP-2026-021";
-  const reconstruction = explain(chain, activeSubject);
   const subjects = [...new Set(chain.map((e: any) => e.subject))] as string[];
+  const activeSubject = subject ?? subjects[0] ?? "";
+  const reconstruction = activeSubject ? explain(chain, activeSubject) : null;
 
   return (
     <>
@@ -63,8 +63,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           </Table>
         </Panel>
 
-        <Panel title={`Reconstruction — ${activeSubject}`} subtitle="Why did the system act?" dense>
-          {reconstruction.reconstructable ? (
+        <Panel title={activeSubject ? `Reconstruction — ${activeSubject}` : "Reconstruction"} subtitle="Why did the system act?" dense>
+          {reconstruction?.reconstructable ? (
             <ol className="divide-y divide-ink-700/40">
               {reconstruction.narrative.map((n: any, i: number) => (
                 <li key={i} className="px-4 py-3">
@@ -78,7 +78,9 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               ))}
             </ol>
           ) : (
-            <p className="px-4 py-4 text-[12px] text-slate-500">No events recorded for {activeSubject}.</p>
+            <p className="px-4 py-4 text-[12px] text-slate-500">
+              {activeSubject ? `No events recorded for ${activeSubject}.` : "No audit events recorded yet. Events appear here when a real action is taken."}
+            </p>
           )}
         </Panel>
       </div>

@@ -68,7 +68,7 @@ The write path is four server actions — `promoteSupplier`, `issuePurchaseOrder
 
 **D2 — Domain layer in JavaScript.** The modules must run identically under `node:test` and under Next.js without a build step. TypeScript is used for the UI and server actions; `noImplicitAny` is off only at the JS import boundary, with all schema and state checks enforced at runtime. A production port would re-implement these modules in typed Python/TypeScript behind the same contracts.
 
-**D3 — Store adapter, not a database.** `lib/data/store.mjs` is the only module that touches persistence. It writes `data/runtime/store.json` plus `ledger.json`. The seed regenerates on first read, so the console works from a clean checkout. Replacing it with PostgreSQL + pgvector touches one file.
+**D3 — Store adapter, not a database.** `lib/data/store.mjs` is the only module that touches persistence. It writes `data/runtime/store.json` plus `ledger.json`. The committed snapshot contains real public reference data and empty operational collections; if it is absent, the fallback creates an empty store rather than regenerating demonstration records. Replacing it with PostgreSQL + pgvector touches one file.
 
 **D4 — Fail closed on missing identity.** The legal entity's confirmation status is `pending_confirmation` and is displayed, not silently assumed. Cross-document name mismatch (trading name vs registered name) is a conflict, not a cosmetic difference.
 
@@ -84,7 +84,7 @@ The write path is four server actions — `promoteSupplier`, `issuePurchaseOrder
 
 | Area | State | Consequence |
 | --- | --- | --- |
-| Live sources and connectors | Not built | Opportunities, screenings and channel states are seeded fixtures |
+| Live sources and connectors | Partial | World Bank and UNDP notices are real; screenings, channel states and operational records stay empty until real activity creates them |
 | Model runtime | Not built | No extraction, drafting or summarisation is performed |
 | Document processing | Not built | Tender files are recorded data, not parsed PDFs |
 | Durable workflow (Temporal) | Not built | No timer engine, signals, versioning or compensation |

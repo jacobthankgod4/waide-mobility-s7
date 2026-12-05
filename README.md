@@ -74,13 +74,13 @@ The repository is a single Next.js application:
 ├── pages/api/              # site endpoints (enquiry, AgentMail)
 ├── middleware.ts           # Basic-auth gate for /automation and console APIs
 ├── public/                 # marketing site (HTML, CSS, JS, images)
-├── data/runtime/           # committed store seed for the console
+├── data/runtime/           # committed console snapshot (real reference data, empty operations)
 ├── docs/                   # architecture and publishing notes
 ├── next.config.mjs         # `/` → `/index.html`, `/automation.html` → `/automation`
 └── vercel.json
 ```
 
-The marketing pages live in `public/` and load only `consultancy.css`, `consultancy.js` and `public/novare/novare-gallery-data.js`. The former legacy stylesheets and scripts, and the redirect stubs for retired pages, were removed on 23 November 2026; nothing references them.
+The marketing pages live in `public/` and load `consultancy.css`, `consultancy.js` and `public/novare/novare-gallery-data.js`. The redesigned homepage (`public/index.html`) additionally loads its own `home.css` and `home.js`. The former legacy stylesheets and scripts, and the redirect stubs for retired pages, were removed on 23 November 2026; nothing references them.
 
 `public/index.html` is served at `/` by a rewrite in `next.config.mjs`. The old `automation.html` is retired; a redirect sends it to the console at `/automation`.
 
@@ -97,7 +97,7 @@ npm run dev
 
 Then open `http://localhost:3000/`. The marketing site is served from `public/`, and the console is at `http://localhost:3000/automation` (you will be asked for the console login).
 
-The production console uses a writable temp directory (`WPOS_DATA_DIR`, or `/tmp/wpos-data` on Vercel) seeded from `data/runtime/`. Locally you can point `WPOS_DATA_DIR` at any writable folder; otherwise the committed `data/runtime/` is used directly.
+The production console uses a writable temp directory (`WPOS_DATA_DIR`, or `/tmp/wpos-data` on Vercel) seeded from `data/runtime/`. Locally you can point `WPOS_DATA_DIR` at any writable folder; otherwise the committed `data/runtime/` is used directly. The snapshot contains no demonstration records: 41 real GLEIF suppliers and 20 real World Bank/UNDP notices, with every operational collection and the audit ledger empty.
 
 ---
 

@@ -31,11 +31,12 @@ together, what is public, and how to publish a change.
 
 Everything under `/automation` and the two console API routes
 (`/api/agentmail/status`, `/api/agentmail/sync`) require HTTP Basic
-authentication. The console holds supplier, price, approval and correspondence records. Its
-commercial layer is synthetic (`meta.dataset` is `synthetic-demonstration`); its
-reference layer is real but public (GLEIF, World Bank notices, sanctions lists,
-FX). It contains no bank details and no real e-mail addresses. The console is
-gated by Basic auth, and the repository is public.
+authentication. The console contains **no demonstration records**. Its
+reference layer is real but public (GLEIF legal entities, World Bank and UNDP
+notices, sanctions lists, FX); every operational collection and the audit
+ledger are empty until a real record is created. It contains no bank details
+and no real e-mail addresses. The console is gated by Basic auth, and the
+repository is public.
 
 If genuine confidential commercial data is ever loaded into `data/runtime/`, do
 not commit it: keep the repository private (or move the data to private storage)
@@ -46,10 +47,11 @@ SHA-256 digest in `middleware.ts`; the password itself is not in the repository.
 Set `CONSOLE_USER` and `CONSOLE_PASSWORD` in the Vercel project environment to
 override either value at runtime.
 
-The committed store is synthetic in its commercial layer and public in its
-reference layer (see above), so the repository is public and the auth gate is
-what protects the console. If real confidential commercial data is added to
-`data/runtime/`, stop committing it and keep the repository private instead.
+The committed store contains only real public reference data and empty
+operational collections (see above), so the repository is public and the auth
+gate is what protects the console. If real confidential commercial data is
+added to `data/runtime/`, stop committing it and keep the repository private
+instead.
 
 ## Publish a change
 

@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHash } from "node:crypto";
-import { loadStore, saveStore, getUser, resetStore } from "@/lib/data/store.mjs";
+import { loadStore, saveStore, getUser } from "@/lib/data/store.mjs";
 import { record } from "@/lib/data/store.mjs";
 import { authorize, FINANCIAL_LIMITS } from "@/lib/engines/policy.mjs";
 import { transition } from "@/lib/engines/workflow.mjs";
@@ -732,9 +732,4 @@ export async function submitBid(formData: FormData) {
     evidence: receipt.officialReference ?? receipt.portalReceiptUrl ?? null,
   });
   redirect(returnTo);
-}
-
-export async function resetDataset() {
-  resetStore();
-  redirect("/automation");
 }

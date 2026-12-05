@@ -38,13 +38,15 @@ Not committed:
 
 `data/samples/` stays because `tests/extraction.test.mjs` reads those tenders.
 
-`data/runtime/` is committed deliberately: it is the seed the deployment copies
-into writable storage on first use. Its commercial layer — suppliers of record,
-prices, contracts, margins, approvals and correspondence — is generated
-(`meta.dataset` is `synthetic-demonstration`), while its reference layer is
-real but public: GLEIF legal-entity records, World Bank procurement notices,
-OFAC/UN sanctions lists and published FX rates. It contains no bank details and
-no real e-mail addresses (they use `.example` domains).
+`data/runtime/` is committed deliberately: it is the snapshot the deployment
+copies into writable storage on first use. It contains **no demonstration
+records**. The reference layer is real but public: 41 GLEIF legal-entity
+records, 20 World Bank and UNDP procurement notices, OFAC/UN sanctions lists
+and published FX rates. Every operational collection — contracts, purchase
+orders, shipments, invoices, payments, approvals, correspondence, documents,
+screenings, conflicts, exceptions and the audit ledger — is empty until a real
+record is created. The file contains no bank details and no real e-mail
+addresses.
 
 The repository is therefore public, and the console is protected by the Basic
 auth gate rather than by repository visibility. If genuine confidential

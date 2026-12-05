@@ -4,13 +4,11 @@ An evidence-driven, authority-bounded operating system for asset-light internati
 
 The system discovers opportunities, analyses solicitation requirements, qualifies suppliers, prices on full contribution margin, models peak cash exposure, routes every consequential action to a named human authority, coordinates fulfilment, and reconciles finance. It **holds rather than guesses**: an unknown mandatory fact is a blocker, never a pass.
 
-> **Dataset warning — two modes, both stated on screen.**
+> **No demonstration records.**
 >
-> The seeded store (`npm run seed`) is a synthetic click-through demo: invented companies, prices and approvals, used to exercise every gate.
+> The committed store contains **41 real legal entities from the GLEIF LEI registry** and **20 real World Bank and UNDP procurement notices**. Each supplier was screened on import against the **real OFAC SDN and UN consolidated lists** (20,636 entries, harvested with URL + SHA-256 provenance in `data/real/manifest.json`), and the country profiles carry **real FX rates** (open.er-api.com) and **World Bank indicators**. Suppliers arrive at S0 with no admission checks performed, so the console demonstrates refusal rather than competence: nothing can be bid, ordered or paid until a human qualifies them.
 >
-> The realised store (`npm run realize`) replaces the suppliers with **41 real legal entities from the GLEIF LEI registry**, screens each one against the **real OFAC SDN and UN consolidated lists** (20,636 entries, harvested with URL + SHA-256 provenance in `data/real/manifest.json`), and attaches **real FX rates** (open.er-api.com) and **World Bank indicators** to the country profiles. Those entities arrive at S0 with no admission checks performed, so the console demonstrates refusal rather than competence: nothing can be bid, ordered or paid until a human qualifies them.
->
-> What is never synthetic and never faked: sanctions hits, FX, country indicators, document extraction and every gate decision. What is still absent: real ISO/NAFDAC/SONCAP certificates (they are only ever what an uploaded document proves), real bank details, and real approvals. The eight country risk factors remain desk judgements and are labelled as such.
+> Every operational collection — contracts, purchase orders, shipments, invoices, payments, approvals, correspondence, documents, screenings, conflicts, exceptions — and the audit ledger is empty until a real record is created. What is still absent: real ISO/NAFDAC/SONCAP certificates (they are only ever what an uploaded document proves), real bank details, and real approvals. The eight country risk factors remain desk judgements and are labelled as such.
 
 ## Run it
 
@@ -20,8 +18,9 @@ A portable Node runtime ships in this repo at `.tools/` (no system install was a
 export PATH="$PWD/.tools/node-v22.23.5-win-x64:$PATH"
 
 npm install          # first time only
-npm run seed         # regenerate data/runtime/store.json from the seed modules
 npm run dev          # http://127.0.0.1:4780
+# The committed data/runtime/store.json already contains the real reference data.
+# `npm run seed -- --force` would replace it with an empty store; it is not needed.
 ```
 
 Checks:
@@ -58,7 +57,7 @@ npm run verify       # drives the real server actions end-to-end (requires npm r
 npm run build        # production build, all routes
 ```
 
-`npm run realize` replaces the synthetic suppliers with 41 real GLEIF legal entities, screened on import against the real OFAC SDN and UN consolidated lists. Those entities arrive at S0 with only registration and sanctions evidenced, so the console then demonstrates refusal: no bid, no PO and no payment can proceed until a human qualifies them. The synthetic seed is the click-through demo; the realised store is the evidence-discipline demo.
+`npm run realize` re-imports the 41 real GLEIF legal entities and screens them against the real OFAC SDN and UN consolidated lists. Those entities arrive at S0 with only registration and sanctions evidenced, so the console demonstrates refusal: no bid, no PO and no payment can proceed until a human qualifies them. There is no synthetic click-through dataset in this build.
 
 ## The write path
 
