@@ -11,6 +11,18 @@
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : null;
 
+  var hero = doc.querySelector(".wm-hero");
+  if (hero && (!reduceMotion || !reduceMotion.matches)) {
+    var startHeroMotion = function () {
+      hero.classList.add("wm-motion-ready");
+    };
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(startHeroMotion);
+    } else {
+      startHeroMotion();
+    }
+  }
+
   /* ---------------------------------------------------------------- header */
 
   var header = doc.getElementById("wm-header");
