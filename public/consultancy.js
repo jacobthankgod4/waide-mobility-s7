@@ -4,6 +4,114 @@
 ;(function () {
   "use strict"
 
+  /* Keep widget text scaling responsive when the viewport changes. */
+  var widgetFont = (function () {
+    var observer = null
+    var scale = new Map()
+    var resizeTimer = 0
+    var frame = 0
+    var writing = false
+
+    if (typeof MutationObserver !== "function" || typeof window.getComputedStyle !== "function") {
+      return { refresh: function () {} }
+    }
+
+    function inlineRatio(el) {
+      var inline = parseFloat(el.style.fontSize)
+      var original = parseFloat(el.getAttribute("data-asw-org-font-size"))
+      if (!isFinite(inline) || !isFinite(original) || original <= 0) return null
+      return inline / original
+    }
+
+    function candidates() {
+      var list = []
+      var marked = document.querySelectorAll("[data-asw-org-font-size]")
+      Array.prototype.forEach.call(marked, function (el) {
+        if (list.indexOf(el) === -1) list.push(el)
+      })
+      scale.forEach(function (ratio, el) {
+        if (list.indexOf(el) === -1) list.push(el)
+      })
+      return list
+    }
+
+    function normalize() {
+      if (writing) return
+      frame = 0
+      var elements = candidates()
+      if (!elements.length) return
+
+      var ratios = []
+      elements.forEach(function (el) {
+        var ratio = inlineRatio(el)
+        if (ratio === null) ratio = scale.get(el)
+        if (ratio === null || !isFinite(ratio) || ratio <= 0 || ratio > 5) return
+        if (Math.abs(ratio - 1) < 0.005) ratio = 1
+        ratios.push({ element: el, ratio: ratio })
+      })
+      if (!ratios.length) return
+
+      writing = true
+      observer.disconnect()
+      ratios.forEach(function (item) {
+        item.element.style.removeProperty("font-size")
+        item.element.removeAttribute("data-asw-org-font-size")
+      })
+      ratios.forEach(function (item) {
+        item.base = parseFloat(window.getComputedStyle(item.element).fontSize)
+      })
+      ratios.forEach(function (item) {
+        if (!isFinite(item.base) || item.base <= 0 || item.ratio === 1) {
+          scale.delete(item.element)
+          return
+        }
+        scale.set(item.element, item.ratio)
+        item.element.setAttribute("data-asw-org-font-size", String(item.base))
+        item.element.style.fontSize = (item.base * item.ratio).toFixed(2) + "px"
+      })
+      writing = false
+      observer.observe(document.documentElement, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style"]
+      })
+    }
+
+    function schedule() {
+      if (writing || frame) return
+      if (window.requestAnimationFrame) {
+        frame = window.requestAnimationFrame(normalize)
+      } else {
+        frame = window.setTimeout(normalize, 50)
+      }
+    }
+
+    function refresh() {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(normalize, 150)
+    }
+
+    observer = new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var target = records[i].target
+        if (target && target.style && target.style.fontSize) {
+          schedule()
+          return
+        }
+      }
+    })
+    observer.observe(document.documentElement, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["style"]
+    })
+    window.addEventListener("resize", refresh)
+    window.addEventListener("orientationchange", refresh)
+    window.addEventListener("load", normalize)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(normalize)
+    return { refresh: refresh }
+  })()
+
   var menuBtn = document.querySelector(".cx-menu-btn")
   var nav = document.getElementById("cx-primary-nav")
 
