@@ -407,6 +407,50 @@
     });
   }
 
+  /* ------------------------------------------------------ homepage videos */
+
+  Array.prototype.forEach.call(doc.querySelectorAll("[data-video-frame]"), function (frame) {
+    var poster = frame.querySelector("[data-video-poster]");
+    if (!poster) return;
+
+    poster.addEventListener("click", function (event) {
+      var provider = poster.getAttribute("data-video-provider") || "youtube";
+      var embedUrl = "";
+
+      if (provider === "youtube") {
+        var videoId = poster.getAttribute("data-video-id");
+        if (!/^[A-Za-z0-9_-]{11}$/.test(videoId || "")) return;
+        embedUrl = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0";
+      } else if (provider === "linkedin") {
+        var embedValue = poster.getAttribute("data-video-embed-url");
+        try {
+          var parsedUrl = new URL(embedValue);
+          if (
+            parsedUrl.protocol !== "https:" ||
+            parsedUrl.hostname !== "www.linkedin.com" ||
+            !/^\/embed\/feed\/update\/urn:li:ugcPost:\d+$/.test(parsedUrl.pathname)
+          ) return;
+          embedUrl = parsedUrl.href;
+        } catch (error) {
+          return;
+        }
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      var player = doc.createElement("iframe");
+      player.src = embedUrl;
+      player.title = poster.getAttribute("data-video-title") || "Waide Mobility video";
+      player.loading = "eager";
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      player.allow = "autoplay; encrypted-media; picture-in-picture";
+      player.allowFullscreen = true;
+      frame.replaceChildren(player);
+      player.focus();
+    });
+  });
+
   /* --------------------------------------------------------------- reveal */
 
   var revealItems = doc.querySelectorAll("[data-reveal]");

@@ -1168,6 +1168,226 @@ body.wm :focus-visible {
   transform: translateX(3px);
 }
 
+/* ---------- Novare video progression ---------- */
+
+.wm-progression {
+  background: #ffffff;
+}
+
+.wm-progression-feature,
+.wm-intro-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.wm-progression-media,
+.wm-intro-media {
+  min-width: 0;
+}
+
+.wm-video-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--wm-border);
+  background: #080b0d;
+  box-shadow: 0 20px 50px rgba(21, 25, 28, 0.12);
+}
+
+.wm-video-frame--linkedin {
+  aspect-ratio: 504 / 399;
+}
+
+.wm-video-frame--youtube {
+  aspect-ratio: 4 / 3;
+}
+
+.wm-video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.wm-video-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.wm-video-poster:focus-visible {
+  z-index: 3;
+  outline: 3px solid var(--wm-cyan);
+  outline-offset: -4px;
+}
+
+.wm-video-poster--youtube > img,
+.wm-video-comparison-panel > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wm-video-poster--youtube::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 35%, rgba(0, 0, 0, 0.72) 100%);
+  content: "";
+}
+
+.wm-video-comparison {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.wm-video-comparison-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #11191e;
+}
+
+.wm-video-comparison-panel + .wm-video-comparison-panel {
+  border-left: 2px solid #ffffff;
+}
+
+.wm-video-comparison-panel::after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  content: "";
+}
+
+.wm-video-comparison-panel > span {
+  position: absolute;
+  z-index: 1;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  left: 0.75rem;
+  font-size: clamp(0.58rem, 1vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wm-video-play {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 4.25rem;
+  height: 4.25rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--wm-cyan);
+  color: #071014;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.36);
+}
+
+.wm-video-play svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  fill: currentColor;
+}
+
+.wm-video-poster-label {
+  position: absolute;
+  z-index: 2;
+  right: 0.8rem;
+  bottom: 0.7rem;
+  left: 0.8rem;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 1px 5px #000000;
+}
+
+.wm-video-poster--progression .wm-video-poster-label {
+  bottom: 2.45rem;
+}
+
+.wm-video-poster:hover .wm-video-play {
+  background: #7be6ff;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.wm-progression-copy h3,
+.wm-intro-copy h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.wm-progression-copy > p:not(.wm-eyebrow),
+.wm-intro-copy > p:not(.wm-eyebrow) {
+  margin: 0 0 1.2rem;
+  color: var(--wm-muted);
+  line-height: 1.7;
+}
+
+.wm-progression-steps {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.6rem 0 1.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.wm-progression-steps li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  color: var(--wm-text);
+  font-size: 0.9rem;
+}
+
+.wm-progression-steps li span {
+  flex: 0 0 auto;
+  color: var(--wm-cyan-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.wm-video-fallback {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.wm-video-fallback a {
+  color: var(--wm-cyan-ink);
+  text-underline-offset: 0.2em;
+}
+
+.wm-intro-feature {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.55fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--wm-border);
+  background: var(--wm-bg-soft);
+}
+
+.wm-intro-copy .wm-text-link {
+  margin-top: 0.45rem;
+}
+
 /* ---------- Why ---------- */
 
 .wm-why {
@@ -2026,6 +2246,22 @@ body.wm :focus-visible {
     grid-row: auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: 300px;
+  }
+
+  .wm-progression-feature,
+  .wm-intro-feature {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .wm-progression-media {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .wm-intro-media {
+    width: 100%;
+    max-width: 560px;
   }
 
   .wm-why-grid {
