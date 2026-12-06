@@ -233,7 +233,7 @@
 
       event.preventDefault()
       var player = document.createElement("iframe")
-      player.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0"
+      player.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0&vq=hd720"
       player.title = poster.getAttribute("data-video-title") || "Waide Mobility video"
       player.loading = "eager"
       player.referrerPolicy = "strict-origin-when-cross-origin"

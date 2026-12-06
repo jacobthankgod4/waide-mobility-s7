@@ -420,7 +420,7 @@
       if (provider === "youtube") {
         var videoId = poster.getAttribute("data-video-id");
         if (!/^[A-Za-z0-9_-]{11}$/.test(videoId || "")) return;
-        embedUrl = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0";
+        embedUrl = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0&vq=hd720";
       } else if (provider === "linkedin") {
         var embedValue = poster.getAttribute("data-video-embed-url");
         try {
