@@ -524,7 +524,7 @@ body.wm :focus-visible {
   position: relative;
   overflow: hidden;
   padding: clamp(4rem, 8vw, 7rem) 0 clamp(4.5rem, 8vw, 8rem);
-  background: var(--wm-dark);
+  background: #000000;
   color: #ffffff;
 }
 
@@ -532,18 +532,14 @@ body.wm :focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 78% 18%, rgba(75, 218, 255, 0.16), transparent 34%),
-    radial-gradient(circle at 12% 92%, rgba(75, 218, 255, 0.07), transparent 30%);
+  background: none;
   pointer-events: none;
 }
 
 .wm-hero-glow {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(21, 25, 28, 0.96) 0%, rgba(21, 25, 28, 0.82) 46%, rgba(21, 25, 28, 0.6) 100%),
-    linear-gradient(180deg, rgba(21, 25, 28, 0.2), rgba(21, 25, 28, 0.7));
+  background: none;
   pointer-events: none;
 }
 

@@ -357,6 +357,27 @@
     })
   }
 
+  Array.prototype.forEach.call(document.querySelectorAll("[data-video-frame]"), function (frame) {
+    var poster = frame.querySelector("[data-video-poster]")
+    if (!poster) return
+
+    poster.addEventListener("click", function (event) {
+      var videoId = poster.getAttribute("data-video-id")
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId || "")) return
+
+      event.preventDefault()
+      var player = document.createElement("iframe")
+      player.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0"
+      player.title = poster.getAttribute("data-video-title") || "Waide Mobility video"
+      player.loading = "eager"
+      player.referrerPolicy = "strict-origin-when-cross-origin"
+      player.allow = "autoplay; encrypted-media; picture-in-picture"
+      player.allowFullscreen = true
+      frame.replaceChildren(player)
+      player.focus()
+    })
+  })
+
   /* Project image gallery: horizontal scroll-snap strip with buttons,
      thumbnails, keyboard support and an index readout. Without JavaScript
      the strip is still scrollable and every caption stays visible. */
