@@ -1182,6 +1182,75 @@ body.wm :focus-visible {
   align-items: center;
 }
 
+.wm-progression-feature {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+}
+
+.wm-progression-visual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.6vw, 1.25rem);
+  min-width: 0;
+}
+
+.wm-progression-image {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--wm-border);
+  background: #080b0d;
+  box-shadow: 0 16px 38px rgba(21, 25, 28, 0.1);
+}
+
+.wm-progression-image-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #10171b;
+}
+
+.wm-progression-image-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wm-progression-image-tag {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.45rem 0.65rem;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wm-progression-image figcaption {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  min-height: 3.7rem;
+  padding: 0.7rem;
+  border-top: 1px solid var(--wm-border);
+  color: var(--wm-text);
+  font-size: 0.78rem;
+}
+
+.wm-progression-image figcaption > span {
+  color: var(--wm-cyan-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.wm-progression-image figcaption strong {
+  font-weight: 600;
+}
+
 .wm-progression-media,
 .wm-intro-media {
   min-width: 0;
@@ -1201,7 +1270,7 @@ body.wm :focus-visible {
 }
 
 .wm-video-frame--youtube {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
 }
 
 .wm-video-frame iframe {
@@ -1226,8 +1295,7 @@ body.wm :focus-visible {
   outline-offset: -4px;
 }
 
-.wm-video-poster--youtube > img,
-.wm-video-comparison-panel > img {
+.wm-video-poster--youtube > img {
   position: absolute;
   inset: 0;
   display: block;
@@ -1243,41 +1311,20 @@ body.wm :focus-visible {
   content: "";
 }
 
-.wm-video-comparison {
+.wm-video-poster--progression > img {
   position: absolute;
   inset: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.wm-video-comparison-panel {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  background: #11191e;
-}
-
-.wm-video-comparison-panel + .wm-video-comparison-panel {
-  border-left: 2px solid #ffffff;
-}
-
-.wm-video-comparison-panel::after {
+.wm-video-poster--progression::after {
   position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.03) 35%, rgba(0, 0, 0, 0.74) 100%);
   content: "";
-}
-
-.wm-video-comparison-panel > span {
-  position: absolute;
-  z-index: 1;
-  right: 0.75rem;
-  bottom: 0.7rem;
-  left: 0.75rem;
-  font-size: clamp(0.58rem, 1vw, 0.75rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .wm-video-play {
@@ -1316,10 +1363,6 @@ body.wm :focus-visible {
   text-shadow: 0 1px 5px #000000;
 }
 
-.wm-video-poster--progression .wm-video-poster-label {
-  bottom: 2.45rem;
-}
-
 .wm-video-poster:hover .wm-video-play {
   background: #7be6ff;
   transform: translate(-50%, -50%) scale(1.05);
@@ -1340,28 +1383,27 @@ body.wm :focus-visible {
   line-height: 1.7;
 }
 
-.wm-progression-steps {
+.wm-progression-video {
   display: grid;
-  gap: 0.8rem;
-  margin: 1.6rem 0 1.8rem;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--wm-border);
 }
 
-.wm-progression-steps li {
-  display: flex;
-  gap: 0.8rem;
-  align-items: flex-start;
-  color: var(--wm-text);
-  font-size: 0.9rem;
+.wm-progression-video h3 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
-.wm-progression-steps li span {
-  flex: 0 0 auto;
-  color: var(--wm-cyan-ink);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.wm-progression-video > div:first-child > p:not(.wm-eyebrow) {
+  margin: 0 0 1rem;
+  color: var(--wm-muted);
+  line-height: 1.7;
 }
 
 .wm-video-fallback {
@@ -1376,8 +1418,8 @@ body.wm :focus-visible {
 }
 
 .wm-intro-feature {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.55fr);
-  gap: clamp(2rem, 7vw, 6rem);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
   margin-top: clamp(3rem, 6vw, 5rem);
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid var(--wm-border);
@@ -2249,9 +2291,15 @@ body.wm :focus-visible {
   }
 
   .wm-progression-feature,
-  .wm-intro-feature {
+  .wm-intro-feature,
+  .wm-progression-video {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .wm-progression-visual {
+    width: 100%;
+    max-width: 800px;
   }
 
   .wm-progression-media {
@@ -2508,6 +2556,10 @@ body.wm :focus-visible {
 }
 
 @media (max-width: 560px) {
+  .wm-progression-visual {
+    grid-template-columns: 1fr;
+  }
+
   .wm-container {
     padding-left: 1.1rem;
     padding-right: 1.1rem;
