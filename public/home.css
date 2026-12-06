@@ -218,7 +218,7 @@ body.wm :focus-visible {
 .wm-btn--primary {
   background: var(--wm-cyan);
   border-color: var(--wm-cyan);
-  color: #071014;
+  color: #000000;
 }
 
 .wm-btn--primary:hover {
